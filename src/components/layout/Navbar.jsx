@@ -9,6 +9,13 @@ import { useOfferStore } from "@/store/offer.store";
 import { toast } from "sonner";
 import { CircleUserRound, Heart, LayoutGrid, LogOut, Menu, Mic, Search, ShoppingBag, ShoppingCart, X } from "lucide-react";
 
+const NAV_LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/products", label: "Products" },
+  { to: "/contact-us", label: "Contact Us" },
+  { to: "/about-us", label: "About Us" },
+];
+
 export default function Navbar() {
   const { user, logout } = useAuthStore();
   const { totalItems } = useCartStore();
@@ -216,14 +223,14 @@ useEffect(() => {
         </div>
       )}
 
-<header className="sticky top-0 z-50 w-full max-w-[100vw] overflow-x-hidden border-b-2 border-b-slate-500 md:border-b md:border-slate-200 bg-white/90 backdrop-blur-xl">        <div className="mx-auto flex w-full max-w-[100vw] min-w-0 items-center justify-between gap-2 px-3 py-3 md:max-w-7xl md:gap-4 md:p-4">
+<header className="sticky top-0 z-50 w-full max-w-[100vw] overflow-x-hidden border-b-2 border-b-slate-500 md:border-b md:border-slate-200 bg-white/90 backdrop-blur-xl">        <div className="mx-auto flex w-full max-w-[100vw] min-w-0 items-center justify-between gap-2 px-3 py-3 md:max-w-7xl md:gap-4 md:p-4 xl:max-w-[1440px] xl:px-6 xl:py-2">
           {/* 🧩 Logo - Left */}
 <img
   width="80"
   height="80"
   src="/bulkwala-logo.jpeg"
   alt="Bulkwala Logo"
-  className="h-14 w-14 shrink-0 md:h-20 md:w-20 cursor-pointer object-contain"
+  className="h-14 w-14 shrink-0 md:h-20 md:w-20 xl:h-14 xl:w-14 cursor-pointer object-contain"
   onClick={() => navigate("/")}
         />
 
@@ -286,7 +293,7 @@ useEffect(() => {
           </div>
 
           {/* 🔍 Search Bar (Hidden on Mobile) */}
-          <div className="hidden md:block w-[450px]">
+          <div className="hidden md:block w-[450px] xl:w-[300px] xl:min-w-0 xl:shrink">
             <form
               onSubmit={handleSearchSubmit}
               className="flex items-center bg-gray-100 rounded-md px-4 py-2"
@@ -334,7 +341,7 @@ onKeyDown={(e) => {
             {searchQuery.trim() && (
               <div
                 ref={suggestionRef}
-                className="absolute bg-white shadow-md rounded-md mt-1 w-[450px] border border-gray-200 z-50"
+                className="absolute bg-white shadow-md rounded-md mt-1 w-[450px] xl:w-[300px] border border-gray-200 z-50"
               >
                 {suggestions.length > 0 ? (
                   suggestions.map((product, idx) => (
@@ -357,6 +364,25 @@ onKeyDown={(e) => {
               </div>
             )}
           </div>
+
+          {/* 🧭 Large screens: the menu sits in the header row (below xl it stays in its own row) */}
+          <nav className="hidden xl:flex shrink-0 items-center gap-1 rounded-full bg-[#02066F] px-2 py-1.5 shadow-[0_10px_30px_rgba(2,6,111,0.25)]">
+            {NAV_LINKS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  `relative rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wide transition-all duration-300 ${
+                    isActive
+                      ? "bg-[#C9E0EF] text-[#02066F] shadow-lg"
+                      : "text-white/75 hover:bg-white/10 hover:text-white"
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
 
           {/* ❤️ 🛒 👤 + Hamburger */}
           <div className="flex shrink-0 items-center">
@@ -489,18 +515,13 @@ onKeyDown={(e) => {
         </div>
 
         {/* 🧭 NAV LINKS (desktop + mobile responsive) */}
-<nav className="w-full px-3 pb-3 md:px-0 md:py-4">
+<nav className="w-full px-3 pb-3 md:px-0 md:py-4 xl:hidden">
   <div
     className={`mx-auto w-full max-w-md flex-col gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 md:p-3 shadow-[0_16px_40px_rgba(15,23,42,0.12)] transition-all duration-300 md:max-w-3xl md:flex-row md:items-center md:justify-center md:rounded-full md:border-0 md:bg-[#02066F] md:px-4 md:py-3 md:shadow-[0_10px_30px_rgba(2,6,111,0.25)] ${
       mobileMenuOpen ? "flex" : "hidden md:flex"
     }`}
   >
-    {[
-      { to: "/", label: "Home" },
-      { to: "/products", label: "Products" },
-      { to: "/contact-us", label: "Contact Us" },
-      { to: "/about-us", label: "About Us" },
-    ].map((item) => (
+    {NAV_LINKS.map((item) => (
       <NavLink
         key={item.to}
         to={item.to}

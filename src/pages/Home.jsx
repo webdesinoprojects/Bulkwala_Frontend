@@ -31,7 +31,7 @@ export default function HomePage() {
 
       {/* 🔹 Category Navigation */}
 
-      <section className="w-full max-w-[100vw] mx-auto px-0 pt-3 pb-2 md:max-w-7xl md:px-4 md:py-8">
+      <section className="w-full max-w-[100vw] mx-auto px-0 pt-3 pb-2 md:max-w-7xl md:px-4 md:py-3 xl:py-1">
         {/* min-heights = the loaded height at each breakpoint, so nothing
             below jumps while categories / products are still loading */}
         <div className="min-h-[98px] md:min-h-[130px] xl:min-h-[115px]">
@@ -44,7 +44,7 @@ export default function HomePage() {
 
       {/* 🔹 Top Banner Slider - Only show if no category selected */}
       {!selectedCategory && (
-        <section className="w-full max-w-[100vw] mx-auto px-3 py-3 md:max-w-7xl md:px-4 md:py-4">
+        <section className="w-full max-w-[100vw] mx-auto px-3 py-3 md:max-w-7xl md:px-4 md:py-4 lg:max-w-5xl lg:py-1">
           <BannerSlider position="top" />
         </section>
       )}
@@ -57,15 +57,15 @@ export default function HomePage() {
       )}
 
       {/* 🔹 Subcategories */}
-      <section className="w-full max-w-[100vw] mx-auto px-0 py-3 md:max-w-7xl md:px-4 md:py-5">
-        <div className={selectedCategory ? "" : "min-h-[165px] sm:min-h-[185px] md:min-h-[233px]"}>
+      <section className="w-full max-w-[100vw] mx-auto px-0 py-3 md:max-w-7xl md:px-4 md:py-1">
+        <div className={selectedCategory ? "" : "min-h-[165px] sm:min-h-[185px] md:min-h-[205px]"}>
           <SubcategoryList category={selectedCategory} />
         </div>
       </section>
 
       {/* 🔹 Recent Products */}
-      <section className="w-full max-w-[100vw] mx-auto px-0 py-3 md:max-w-7xl md:px-4 md:py-5">
-        <div className="min-h-[335px] sm:min-h-[477px] md:min-h-[522px]">
+      <section className="w-full max-w-[100vw] mx-auto px-0 py-3 md:max-w-7xl md:px-4 md:py-0">
+        <div className="min-h-[335px] sm:min-h-[477px] md:min-h-[462px] xl:min-h-[442px]">
           <RecentProductsCarousel />
         </div>
       </section>

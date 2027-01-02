@@ -47,9 +47,9 @@ export default function SubcategoryList({ category }) {
 
   // ✅ Responsive Subcategory List
   return (
-    <section className="w-full max-w-[100vw] mx-auto px-4 sm:px-4 lg:px-6 py-3 md:max-w-7xl md:py-4">
+    <section className="w-full max-w-[100vw] mx-auto px-4 sm:px-4 lg:px-6 py-3 md:max-w-7xl md:py-2">
       {/* Heading */}
-      <div className="flex justify-between items-center mb-3 sm:mb-6">
+      <div className="flex justify-between items-center mb-3 sm:mb-6 md:mb-3">
         <h2 className="text-[21px] sm:text-xl md:text-2xl font-semibold text-gray-800 leading-tight">
           {category ? `Explore ${category.name}` : "Explore by Subcategories"}
         </h2>
