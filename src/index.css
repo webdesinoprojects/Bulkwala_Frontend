@@ -341,3 +341,41 @@
 }
 
 
+
+/* Laptop/desktop: rows marked scrollbar-hide (category icons, subcategories)
+   keep a scrollbar for mouse users, but a very thin one with no arrows.
+   (Phones hide it completely, see the max-width: 767px block above.) */
+@media (min-width: 768px) {
+  .scrollbar-hide::-webkit-scrollbar {
+    height: 3px;
+  }
+  .scrollbar-hide::-webkit-scrollbar-button {
+    display: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-hide::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 9999px;
+  }
+  /* Firefox has no ::-webkit-scrollbar; use its own thin style there only */
+  @supports not selector(::-webkit-scrollbar) {
+    .scrollbar-hide {
+      scrollbar-width: thin;
+      scrollbar-color: #d1d5db transparent;
+    }
+  }
+}
+
+/* Bulk-order strip under the phone header: endless scroll (see Navbar.jsx) */
+@keyframes bulk-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.bulk-marquee {
+  animation: bulk-marquee 28s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bulk-marquee { animation: none; }
+}

@@ -56,17 +56,17 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 🔹 Subcategories */}
-      <section className="w-full max-w-[100vw] mx-auto px-0 py-3 md:max-w-7xl md:px-4 md:py-1">
-        <div className={selectedCategory ? "" : "min-h-[165px] sm:min-h-[185px] md:min-h-[205px]"}>
-          <SubcategoryList category={selectedCategory} />
-        </div>
-      </section>
-
       {/* 🔹 Recent Products */}
       <section className="w-full max-w-[100vw] mx-auto px-0 py-3 md:max-w-7xl md:px-4 md:py-0">
         <div className="min-h-[352px] sm:min-h-[477px] md:min-h-[462px] xl:min-h-[442px]">
           <RecentProductsCarousel />
+        </div>
+      </section>
+
+      {/* 🔹 Subcategories */}
+      <section className="w-full max-w-[100vw] mx-auto px-0 py-3 md:max-w-7xl md:px-4 md:py-1">
+        <div className={selectedCategory ? "" : "min-h-[165px] sm:min-h-[185px] md:min-h-[205px]"}>
+          <SubcategoryList category={selectedCategory} />
         </div>
       </section>
 

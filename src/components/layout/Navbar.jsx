@@ -223,7 +223,7 @@ useEffect(() => {
         </div>
       )}
 
-<header className="sticky top-0 z-50 w-full max-w-[100vw] overflow-x-hidden border-b-2 border-b-slate-500 md:border-b md:border-slate-200 bg-white/90 backdrop-blur-xl">        <div className="mx-auto flex w-full max-w-[100vw] min-w-0 items-center justify-between gap-2 px-3 py-3 md:max-w-7xl md:gap-4 md:p-4 xl:max-w-[1440px] xl:px-6 xl:py-2">
+<header className="sticky top-0 z-50 w-full max-w-[100vw] overflow-x-hidden bg-white/90 backdrop-blur-xl">        <div className="mx-auto flex w-full max-w-[100vw] min-w-0 items-center justify-between gap-2 px-3 py-3 md:max-w-7xl md:gap-4 md:p-4 xl:max-w-[1440px] xl:px-6 xl:py-2">
           {/* 🧩 Logo - Left */}
 <img
   width="80"
@@ -515,7 +515,7 @@ onKeyDown={(e) => {
         </div>
 
         {/* 🧭 NAV LINKS (desktop + mobile responsive) */}
-<nav className="w-full px-3 pb-3 md:px-0 md:py-4 xl:hidden">
+<nav className={`w-full px-3 md:px-0 md:py-4 xl:hidden ${mobileMenuOpen ? "pb-3" : "pb-0"}`}>
   <div
     className={`mx-auto w-full max-w-md flex-col gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 md:p-3 shadow-[0_16px_40px_rgba(15,23,42,0.12)] transition-all duration-300 md:max-w-3xl md:flex-row md:items-center md:justify-center md:rounded-full md:border-0 md:bg-[#02066F] md:px-4 md:py-3 md:shadow-[0_10px_30px_rgba(2,6,111,0.25)] ${
       mobileMenuOpen ? "flex" : "hidden md:flex"
@@ -631,6 +631,32 @@ onKeyDown={(e) => {
             </div>
           </div>
         </nav>
+
+        {/* 📢 Thin bulk-order strip under the header, all screen sizes.
+            The text scrolls in an endless loop: two identical copies slide left by
+            half their width, so the loop has no visible jump. */}
+        <Link
+          to="/products"
+          aria-label="Place a bulk order: minimum 5 or 10 pieces and get a huge discount"
+          className="block w-full overflow-hidden bg-gradient-to-r from-[#0a1a9c] via-[#02066F] to-[#3b1aa8] py-1.5 text-[11px] font-semibold leading-tight text-white md:text-xs"
+        >
+          <div className="bulk-marquee flex w-max" aria-hidden="true">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="flex shrink-0 items-center">
+                {[0, 1, 2].map((n) => (
+                  <span key={n} className="flex items-center gap-1.5 whitespace-nowrap px-4">
+                    <span>📦 Place a Bulk Order</span>
+                    <span className="text-white/60">·</span>
+                    <span>
+                      Min <span className="text-yellow-300">5 or 10 pieces</span> &amp; get a{" "}
+                      <span className="text-yellow-300">huge discount!</span>
+                    </span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </Link>
       </header>
     </>
   );
