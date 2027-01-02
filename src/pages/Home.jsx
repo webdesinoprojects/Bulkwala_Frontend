@@ -44,7 +44,7 @@ export default function HomePage() {
 
       {/* 🔹 Top Banner Slider - Only show if no category selected */}
       {!selectedCategory && (
-        <section className="w-full max-w-[100vw] mx-auto px-3 py-3 md:max-w-7xl md:px-4 md:py-4 lg:max-w-5xl lg:py-1">
+        <section className="w-full max-w-[100vw] mx-auto px-3 py-3 md:max-w-7xl md:px-4 md:py-4 lg:py-1">
           <BannerSlider position="top" />
         </section>
       )}
@@ -65,7 +65,7 @@ export default function HomePage() {
 
       {/* 🔹 Recent Products */}
       <section className="w-full max-w-[100vw] mx-auto px-0 py-3 md:max-w-7xl md:px-4 md:py-0">
-        <div className="min-h-[335px] sm:min-h-[477px] md:min-h-[462px] xl:min-h-[442px]">
+        <div className="min-h-[352px] sm:min-h-[477px] md:min-h-[462px] xl:min-h-[442px]">
           <RecentProductsCarousel />
         </div>
       </section>

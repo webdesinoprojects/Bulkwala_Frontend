@@ -99,7 +99,7 @@ export default function BannerSlider({ position = 'top' }) {
                 alt={banner.title || `banner-${idx}`}
                 loading={position === "bottom" || idx > 0 ? "lazy" : "eager"}
                 onError={() => handleImageError(banner.url)}
-                className={`aspect-[16/9] w-full rounded-lg bg-gray-50 object-contain md:aspect-auto md:h-auto md:min-h-[350px] md:object-cover ${position === "top" ? "lg:min-h-0 lg:h-[270px] lg:object-contain lg:bg-white" : "lg:min-h-[450px]"}`}
+                className={`aspect-[16/9] w-full rounded-lg bg-gray-50 object-contain md:aspect-auto md:h-auto md:min-h-[350px] md:object-cover ${position === "top" ? "lg:min-h-0 lg:h-[270px] lg:object-cover lg:object-center" : "lg:min-h-[450px]"}`}
               />
             </div>
           </SwiperSlide>

@@ -47,8 +47,8 @@ export default function TopProductsCarousel() {
       {/* ✅ Carousel */}
       <Swiper
         modules={[Navigation, Pagination, Autoplay]}
-        spaceBetween={12}
-        slidesPerView={1.12}
+        spaceBetween={10}
+        slidesPerView={2.15}
         breakpoints={{
           480: { slidesPerView: 2, spaceBetween: 20 },
           768: { slidesPerView: 3, spaceBetween: 25 },
@@ -69,7 +69,7 @@ export default function TopProductsCarousel() {
                 transition-all duration-300 
                 overflow-hidden group cursor-pointer 
                 border border-gray-100 flex flex-col 
-                h-[265px] sm:h-[340px] md:h-[380px]
+                h-[282px] sm:h-[340px] md:h-[380px]
               "
               onClick={() => navigate(`/product/${product.slug}`)}
             >
@@ -77,7 +77,7 @@ export default function TopProductsCarousel() {
               <div
                 className="
                   relative w-full 
-                  h-[132px] sm:h-[170px] md:h-[200px] 
+                  h-[165px] sm:h-[170px] md:h-[200px] 
                   bg-gray-50 
                   overflow-hidden 
                   flex items-center justify-center
@@ -114,8 +114,8 @@ export default function TopProductsCarousel() {
               </div>
 
               {/* 🔹 Product Info */}
-              <div className="p-3 sm:p-4 flex flex-col justify-between flex-grow">
-                <h3 className="text-sm sm:text-base font-semibold text-gray-800 line-clamp-1">
+              <div className="p-2.5 sm:p-4 flex flex-col justify-between flex-grow">
+                <h3 className="text-xs sm:text-base font-semibold text-gray-800 line-clamp-1">
                   <Link
                     to={`/product/${product.slug}`}
                     onClick={(e) => e.stopPropagation()}
@@ -124,7 +124,7 @@ export default function TopProductsCarousel() {
                     {product.title}
                   </Link>
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-500 line-clamp-2 mt-1">
+                <p className="text-[11px] leading-snug sm:text-sm sm:leading-normal text-gray-500 line-clamp-2 mt-1">
                   {product.description?.slice(0, 60) || "No description"}
                 </p>
 
@@ -142,7 +142,7 @@ export default function TopProductsCarousel() {
                       navigate(`/product/${product.slug}`);
                     }}
                     className="
-                      shrink-0 text-xs sm:text-sm font-semibold text-yellow-500 
+                      shrink-0 text-[11px] sm:text-sm font-semibold text-yellow-500 
                       hover:text-yellow-400 transition-colors
                     "
                   >
